@@ -25,7 +25,7 @@ mutakhir, tervalidasi, dan bisa dijalankan ulang tanpa duplikasi, untuk menjawab
 | Pemilik dan penerbit | World Food Programme (WFP), dipublikasikan di HDX |
 | Sumber asli (metadata HDX) | BPS, PIHPS Bank Indonesia, PIHPS Nasional |
 | Lisensi | Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO) |
-| Tanggal akses | 2026-12-13 (run uji; ganti dengan tanggal run Anda) |
+| Tanggal akses | 2026-12-14 |
 | Versi | resource prices diperbarui 2026-11-22, MD5 `64d2b19ee2c7edaea7b1d3720758c3e7`, 52.244.365 byte; HDX memperbarui setiap ±30 hari |
 | Periode | 2007-01-15 s.d. 2026-11-15 (rata-rata nasional 2007-01 s.d. 2020-03, tingkat pasar 2016-07 s.d. 2026-11) |
 | Unit observasi | satu harga eceran per pasar, komoditas, satuan, jenis harga, dan bulan (tanggal 15) |
@@ -165,7 +165,7 @@ python scripts/show_layers.py --sql sql/demo.sql
 
 ## Hasil
 
-Angka di bawah berasal dari run uji 2026-12-13 (hash sumber `64d2b19e`, data sampai November 2026).
+Angka di bawah berasal dari run 2026-12-14 (hash sumber `64d2b19e`, data sampai November 2026).
 Ringkasan lengkap yang dibuat ulang setiap run ada di
 [reports/analytics/ringkasan_analitik.md](reports/analytics/ringkasan_analitik.md).
 
