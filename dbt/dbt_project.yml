@@ -1,0 +1,34 @@
+name: harga_pangan
+version: "1.0.0"
+config-version: 2
+profile: harga_pangan
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: ["target", "logs"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  harga_pangan:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  harga_pangan:
+    commodity_map:
+      +column_types:
+        commodity: varchar
+        nama_komoditas: varchar
+        kelompok: varchar
+        seri_utama: boolean
+    province_region:
+      +column_types:
+        admin1: varchar
+        nama_provinsi: varchar
+        wilayah: varchar

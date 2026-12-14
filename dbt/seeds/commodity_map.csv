@@ -1,0 +1,31 @@
+commodity,nama_komoditas,kelompok,seri_utama
+Chili (bird's eye),Cabai rawit,Cabai,false
+"Chili (bird's eye, green)",Cabai rawit hijau,Cabai,false
+"Chili (bird's eye, red)",Cabai rawit merah,Cabai,false
+Chili (red),Cabai merah,Cabai,false
+"Chili (red, curly)",Cabai merah keriting,Cabai,true
+"Chili (red, large)",Cabai merah besar,Cabai,true
+Eggs,Telur ayam ras,Telur,true
+Eggs (broiler),Telur ayam ras (seri lama),Telur,false
+Garlic,Bawang putih,Bawang,false
+Garlic (medium),Bawang putih sedang,Bawang,true
+Meat (beef),Daging sapi,Daging,false
+"Meat (beef, first quality)",Daging sapi kualitas 1,Daging,true
+"Meat (beef, second quality)",Daging sapi kualitas 2,Daging,false
+Meat (chicken),Daging ayam ras,Daging,true
+"Meat (chicken, broiler)",Daging ayam ras (seri lama),Daging,false
+Oil (vegetable),Minyak goreng,Minyak goreng,true
+"Oil (vegetable, bulk)",Minyak goreng curah,Minyak goreng,false
+"Oil (vegetable, packaged)",Minyak goreng kemasan,Minyak goreng,false
+Onions (shallot),Bawang merah,Bawang,false
+"Onions (shallot, medium)",Bawang merah sedang,Bawang,true
+Rice,Beras,Beras,false
+Rice (high quality),Beras kualitas super,Beras,false
+Rice (low quality),Beras kualitas bawah,Beras,false
+Rice (medium quality),Beras kualitas medium,Beras,true
+Sugar,Gula pasir,Gula,false
+Sugar (local),Gula pasir lokal,Gula,true
+Sugar (premium),Gula pasir premium,Gula,false
+Fuel (kerosene),Minyak tanah,Non-pangan,false
+Milk (condensed),Susu kental manis,Susu,false
+Wheat flour,Tepung terigu,Tepung,false

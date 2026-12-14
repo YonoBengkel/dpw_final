@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+.env
+logs
+data
+state
+warehouse
+reports
+dbt/target
+dbt/logs
+**/__pycache__
+.pytest_cache

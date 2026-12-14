@@ -1,0 +1,344 @@
+{
+  "lineage": {
+    "warehouse": "warehouse/harga_pangan.duckdb",
+    "mart": "main.mart_harga_bulanan_provinsi",
+    "source_hash": [
+      "64d2b19ee2c7edaea7b1d3720758c3e7"
+    ],
+    "batch_id": [
+      "64d2b19e_2026-04-14_2026-09-30",
+      "64d2b19e_2026-07-15_terbaru",
+      "64d2b19e_2026-09-14_terbaru",
+      "64d2b19e_awal_2026-06-30"
+    ],
+    "bulan_terakhir": "2026-11-01",
+    "pipeline_version": "lokal"
+  },
+  "bulan_kosong": [
+    {
+      "nama_komoditas": "Cabai merah besar",
+      "dari": "2024-06-01",
+      "sampai": "2026-06-01",
+      "jumlah_bulan": 25
+    },
+    {
+      "nama_komoditas": "Cabai merah keriting",
+      "dari": "2023-07-01",
+      "sampai": "2026-06-01",
+      "jumlah_bulan": 36
+    }
+  ],
+  "perubahan_sejak_2020": [
+    {
+      "nama_komoditas": "Minyak goreng",
+      "harga_awal": 13432.92,
+      "harga_akhir": 24250.0,
+      "perubahan_pct": 80.5
+    },
+    {
+      "nama_komoditas": "Cabai merah keriting",
+      "harga_awal": 44654.17,
+      "harga_akhir": 80000.0,
+      "perubahan_pct": 79.2
+    },
+    {
+      "nama_komoditas": "Cabai merah besar",
+      "harga_awal": 45683.335,
+      "harga_akhir": 69000.0,
+      "perubahan_pct": 51.0
+    },
+    {
+      "nama_komoditas": "Gula pasir lokal",
+      "harga_awal": 13775.0,
+      "harga_akhir": 19500.0,
+      "perubahan_pct": 41.6
+    },
+    {
+      "nama_komoditas": "Beras kualitas medium",
+      "harga_awal": 11667.92,
+      "harga_akhir": 16250.0,
+      "perubahan_pct": 39.3
+    },
+    {
+      "nama_komoditas": "Daging sapi kualitas 1",
+      "harga_awal": 120000.0,
+      "harga_akhir": 150000.0,
+      "perubahan_pct": 25.0
+    },
+    {
+      "nama_komoditas": "Telur ayam ras",
+      "harga_awal": 24133.335,
+      "harga_akhir": 28750.0,
+      "perubahan_pct": 19.1
+    },
+    {
+      "nama_komoditas": "Daging ayam ras",
+      "harga_awal": 32991.665,
+      "harga_akhir": 37500.0,
+      "perubahan_pct": 13.7
+    },
+    {
+      "nama_komoditas": "Bawang putih sedang",
+      "harga_awal": 33350.005,
+      "harga_akhir": 37250.0,
+      "perubahan_pct": 11.7
+    },
+    {
+      "nama_komoditas": "Bawang merah sedang",
+      "harga_awal": 36600.0,
+      "harga_akhir": 36750.0,
+      "perubahan_pct": 0.4
+    }
+  ],
+  "volatilitas": [
+    {
+      "nama_komoditas": "Cabai merah keriting",
+      "volatilitas_median_pct": 26.95,
+      "jumlah_lonjakan_20pct": "327"
+    },
+    {
+      "nama_komoditas": "Cabai merah besar",
+      "volatilitas_median_pct": 23.86,
+      "jumlah_lonjakan_20pct": "289"
+    },
+    {
+      "nama_komoditas": "Bawang merah sedang",
+      "volatilitas_median_pct": 15.54,
+      "jumlah_lonjakan_20pct": "289"
+    },
+    {
+      "nama_komoditas": "Bawang putih sedang",
+      "volatilitas_median_pct": 9.12,
+      "jumlah_lonjakan_20pct": "69"
+    },
+    {
+      "nama_komoditas": "Daging ayam ras",
+      "volatilitas_median_pct": 8.25,
+      "jumlah_lonjakan_20pct": "60"
+    },
+    {
+      "nama_komoditas": "Telur ayam ras",
+      "volatilitas_median_pct": 5.6,
+      "jumlah_lonjakan_20pct": "12"
+    },
+    {
+      "nama_komoditas": "Minyak goreng",
+      "volatilitas_median_pct": 3.83,
+      "jumlah_lonjakan_20pct": "13"
+    },
+    {
+      "nama_komoditas": "Gula pasir lokal",
+      "volatilitas_median_pct": 3.76,
+      "jumlah_lonjakan_20pct": "14"
+    },
+    {
+      "nama_komoditas": "Daging sapi kualitas 1",
+      "volatilitas_median_pct": 1.79,
+      "jumlah_lonjakan_20pct": "4"
+    },
+    {
+      "nama_komoditas": "Beras kualitas medium",
+      "volatilitas_median_pct": 1.73,
+      "jumlah_lonjakan_20pct": "0"
+    }
+  ],
+  "lonjakan_terbesar": [
+    {
+      "bulan": "2026-09",
+      "nama_provinsi": "Sulawesi Selatan",
+      "nama_komoditas": "Cabai merah besar",
+      "harga_median": 125000.0,
+      "perubahan_mom_pct": 284.62
+    },
+    {
+      "bulan": "2026-09",
+      "nama_provinsi": "Sulawesi Utara",
+      "nama_komoditas": "Cabai merah keriting",
+      "harga_median": 92500.0,
+      "perubahan_mom_pct": 196.0
+    },
+    {
+      "bulan": "2022-06",
+      "nama_provinsi": "Riau",
+      "nama_komoditas": "Cabai merah besar",
+      "harga_median": 83095.24,
+      "perubahan_mom_pct": 157.39
+    },
+    {
+      "bulan": "2022-06",
+      "nama_provinsi": "Sumatera Utara",
+      "nama_komoditas": "Cabai merah keriting",
+      "harga_median": 76428.57,
+      "perubahan_mom_pct": 145.75
+    },
+    {
+      "bulan": "2022-06",
+      "nama_provinsi": "Jambi",
+      "nama_komoditas": "Cabai merah besar",
+      "harga_median": 74500.0,
+      "perubahan_mom_pct": 130.29
+    },
+    {
+      "bulan": "2022-06",
+      "nama_provinsi": "Jambi",
+      "nama_komoditas": "Cabai merah keriting",
+      "harga_median": 74559.52,
+      "perubahan_mom_pct": 128.83
+    },
+    {
+      "bulan": "2022-06",
+      "nama_provinsi": "Aceh",
+      "nama_komoditas": "Cabai merah keriting",
+      "harga_median": 82821.43,
+      "perubahan_mom_pct": 126.91
+    },
+    {
+      "bulan": "2022-06",
+      "nama_provinsi": "Riau",
+      "nama_komoditas": "Cabai merah keriting",
+      "harga_median": 90023.81,
+      "perubahan_mom_pct": 122.01
+    },
+    {
+      "bulan": "2022-06",
+      "nama_provinsi": "Sumatera Barat",
+      "nama_komoditas": "Cabai merah keriting",
+      "harga_median": 90619.05,
+      "perubahan_mom_pct": 121.56
+    },
+    {
+      "bulan": "2022-03",
+      "nama_provinsi": "Sulawesi Tenggara",
+      "nama_komoditas": "Minyak goreng",
+      "harga_median": 41760.23,
+      "perubahan_mom_pct": 117.44
+    }
+  ],
+  "kesenjangan_wilayah": [
+    {
+      "nama_komoditas": "Cabai merah besar",
+      "termurah": 30000.0,
+      "provinsi_termurah": "Jawa Barat",
+      "termahal": 145000.0,
+      "provinsi_termahal": "Gorontalo",
+      "rasio": 4.83
+    },
+    {
+      "nama_komoditas": "Cabai merah keriting",
+      "termurah": 42500.0,
+      "provinsi_termurah": "Bali",
+      "termahal": 137500.0,
+      "provinsi_termahal": "Maluku",
+      "rasio": 3.24
+    },
+    {
+      "nama_komoditas": "Bawang merah sedang",
+      "termurah": 24750.0,
+      "provinsi_termurah": "Bali",
+      "termahal": 60750.0,
+      "provinsi_termahal": "Papua",
+      "rasio": 2.45
+    },
+    {
+      "nama_komoditas": "Bawang putih sedang",
+      "termurah": 27000.0,
+      "provinsi_termurah": "Jawa Timur",
+      "termahal": 56500.0,
+      "provinsi_termahal": "Maluku Utara",
+      "rasio": 2.09
+    },
+    {
+      "nama_komoditas": "Daging ayam ras",
+      "termurah": 27250.0,
+      "provinsi_termurah": "Riau",
+      "termahal": 50000.0,
+      "provinsi_termahal": "Papua",
+      "rasio": 1.83
+    },
+    {
+      "nama_komoditas": "Telur ayam ras",
+      "termurah": 23000.0,
+      "provinsi_termurah": "Jawa Timur",
+      "termahal": 41225.0,
+      "provinsi_termahal": "Maluku Utara",
+      "rasio": 1.79
+    },
+    {
+      "nama_komoditas": "Minyak goreng",
+      "termurah": 19000.0,
+      "provinsi_termurah": "Banten",
+      "termahal": 31250.0,
+      "provinsi_termahal": "Gorontalo",
+      "rasio": 1.64
+    },
+    {
+      "nama_komoditas": "Daging sapi kualitas 1",
+      "termurah": 120000.0,
+      "provinsi_termurah": "Nusa Tenggara Timur",
+      "termahal": 172500.0,
+      "provinsi_termahal": "Kalimantan Selatan",
+      "rasio": 1.44
+    },
+    {
+      "nama_komoditas": "Beras kualitas medium",
+      "termurah": 14000.0,
+      "provinsi_termurah": "Nusa Tenggara Barat",
+      "termahal": 20200.0,
+      "provinsi_termahal": "Kalimantan Selatan",
+      "rasio": 1.44
+    },
+    {
+      "nama_komoditas": "Gula pasir lokal",
+      "termurah": 18000.0,
+      "provinsi_termurah": "Jawa Timur",
+      "termahal": 21250.0,
+      "provinsi_termahal": "Gorontalo",
+      "rasio": 1.18
+    }
+  ],
+  "dampak_cleaning": {
+    "jumlah_baris": {
+      "baris_pasar": 345339,
+      "baris_rata2_nasional": 1663,
+      "outlier": 46,
+      "baris_seri_lama": 185513,
+      "baris_2016_2017": 10054
+    },
+    "efek_outlier_terbesar": [
+      {
+        "nama_komoditas": "Bawang putih sedang",
+        "bulan": "2025-02",
+        "n_outlier": 1,
+        "selisih_rata2_pct": 2.19
+      },
+      {
+        "nama_komoditas": "Bawang putih sedang",
+        "bulan": "2020-06",
+        "n_outlier": 1,
+        "selisih_rata2_pct": 1.89
+      },
+      {
+        "nama_komoditas": "Bawang putih",
+        "bulan": "2020-06",
+        "n_outlier": 1,
+        "selisih_rata2_pct": 1.89
+      },
+      {
+        "nama_komoditas": "Cabai merah besar",
+        "bulan": "2020-05",
+        "n_outlier": 1,
+        "selisih_rata2_pct": 1.86
+      },
+      {
+        "nama_komoditas": "Cabai merah keriting",
+        "bulan": "2020-06",
+        "n_outlier": 1,
+        "selisih_rata2_pct": 1.71
+      }
+    ]
+  },
+  "grafik": [
+    "reports/figures/tren_harga_nasional.png",
+    "reports/figures/volatilitas_komoditas.png"
+  ]
+}

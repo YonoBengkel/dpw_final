@@ -1,0 +1,9 @@
+# Path relatif terhadap folder tempat dbt dijalankan (root repo). Di container Airflow
+# DUCKDB_PATH menunjuk ke /opt/airflow/project/warehouse/harga_pangan.duckdb.
+harga_pangan:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'warehouse/harga_pangan.duckdb') }}"
+      threads: 1

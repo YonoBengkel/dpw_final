@@ -1,0 +1,7 @@
+# Untuk venv lokal dan CI: runtime + dbt + alat uji dan lint.
+-r requirements.txt
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+pytest==9.2.0
+black==26.10.1
+flake8==7.5.0

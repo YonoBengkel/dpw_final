@@ -1,0 +1,351 @@
+{
+  "dibuat_pada": "2026-12-14T10:59:14+00:00",
+  "lineage": {
+    "warehouse": "warehouse/harga_pangan.duckdb",
+    "mart": "main.mart_harga_bulanan_provinsi",
+    "source_hash": [
+      "64d2b19ee2c7edaea7b1d3720758c3e7"
+    ],
+    "batch_id": [
+      "64d2b19e_2026-04-14_2026-09-30",
+      "64d2b19e_2026-07-15_terbaru",
+      "64d2b19e_2026-09-14_terbaru",
+      "64d2b19e_awal_2026-06-30"
+    ],
+    "bulan_terakhir": "2026-11-01",
+    "pipeline_version": "lokal"
+  },
+  "baris_dataset": 24668,
+  "baris_berlabel": 23769,
+  "model_dipakai": "hist_gradient_boosting",
+  "ap_validasi": {
+    "base_rate": 0.067,
+    "frekuensi_musiman": 0.214,
+    "hist_gradient_boosting": 0.344
+  },
+  "ap_uji": {
+    "base_rate": 0.093,
+    "frekuensi_musiman": 0.374,
+    "hist_gradient_boosting": 0.37
+  },
+  "presisi10_uji": {
+    "base_rate": 0.088,
+    "frekuensi_musiman": 0.389,
+    "hist_gradient_boosting": 0.382
+  },
+  "prevalensi_uji": 0.093,
+  "fold_validasi": [
+    {
+      "fold": 1,
+      "bulan_target": "2024-12 s.d. 2025-02",
+      "baris_latih": 17503,
+      "baris_uji": 752,
+      "prevalensi": 0.097,
+      "ap_base_rate": 0.097,
+      "presisi10_base_rate": 0.093,
+      "ap_frekuensi_musiman": 0.296,
+      "presisi10_frekuensi_musiman": 0.4,
+      "ap_hist_gradient_boosting": 0.327,
+      "presisi10_hist_gradient_boosting": 0.307
+    },
+    {
+      "fold": 2,
+      "bulan_target": "2025-03 s.d. 2025-05",
+      "baris_latih": 18255,
+      "baris_uji": 816,
+      "prevalensi": 0.064,
+      "ap_base_rate": 0.064,
+      "presisi10_base_rate": 0.049,
+      "ap_frekuensi_musiman": 0.131,
+      "presisi10_frekuensi_musiman": 0.195,
+      "ap_hist_gradient_boosting": 0.434,
+      "presisi10_hist_gradient_boosting": 0.317
+    },
+    {
+      "fold": 3,
+      "bulan_target": "2025-06 s.d. 2025-08",
+      "baris_latih": 19071,
+      "baris_uji": 816,
+      "prevalensi": 0.074,
+      "ap_base_rate": 0.074,
+      "presisi10_base_rate": 0.061,
+      "ap_frekuensi_musiman": 0.233,
+      "presisi10_frekuensi_musiman": 0.232,
+      "ap_hist_gradient_boosting": 0.515,
+      "presisi10_hist_gradient_boosting": 0.366
+    },
+    {
+      "fold": 4,
+      "bulan_target": "2025-09 s.d. 2025-11",
+      "baris_latih": 19887,
+      "baris_uji": 816,
+      "prevalensi": 0.034,
+      "ap_base_rate": 0.034,
+      "presisi10_base_rate": 0.049,
+      "ap_frekuensi_musiman": 0.194,
+      "presisi10_frekuensi_musiman": 0.134,
+      "ap_hist_gradient_boosting": 0.098,
+      "presisi10_hist_gradient_boosting": 0.098
+    }
+  ],
+  "fold_uji": [
+    {
+      "fold": 1,
+      "bulan_target": "2025-12 s.d. 2026-02",
+      "baris_latih": 20703,
+      "baris_uji": 400,
+      "prevalensi": 0.113,
+      "ap_base_rate": 0.113,
+      "presisi10_base_rate": 0.1,
+      "ap_frekuensi_musiman": 0.476,
+      "presisi10_frekuensi_musiman": 0.6,
+      "ap_hist_gradient_boosting": 0.534,
+      "presisi10_hist_gradient_boosting": 0.6
+    },
+    {
+      "fold": 2,
+      "bulan_target": "2026-03 s.d. 2026-05",
+      "baris_latih": 21103,
+      "baris_uji": 808,
+      "prevalensi": 0.051,
+      "ap_base_rate": 0.051,
+      "presisi10_base_rate": 0.049,
+      "ap_frekuensi_musiman": 0.157,
+      "presisi10_frekuensi_musiman": 0.136,
+      "ap_hist_gradient_boosting": 0.254,
+      "presisi10_hist_gradient_boosting": 0.259
+    },
+    {
+      "fold": 3,
+      "bulan_target": "2026-06 s.d. 2026-08",
+      "baris_latih": 21911,
+      "baris_uji": 869,
+      "prevalensi": 0.091,
+      "ap_base_rate": 0.091,
+      "presisi10_base_rate": 0.092,
+      "ap_frekuensi_musiman": 0.236,
+      "presisi10_frekuensi_musiman": 0.264,
+      "ap_hist_gradient_boosting": 0.215,
+      "presisi10_hist_gradient_boosting": 0.195
+    },
+    {
+      "fold": 4,
+      "bulan_target": "2026-09 s.d. 2026-11",
+      "baris_latih": 22780,
+      "baris_uji": 989,
+      "prevalensi": 0.119,
+      "ap_base_rate": 0.119,
+      "presisi10_base_rate": 0.111,
+      "ap_frekuensi_musiman": 0.626,
+      "presisi10_frekuensi_musiman": 0.556,
+      "ap_hist_gradient_boosting": 0.477,
+      "presisi10_hist_gradient_boosting": 0.475
+    }
+  ],
+  "cek_prakiraan_harga": {
+    "fold": [
+      {
+        "fold": 1,
+        "baris_uji": 400,
+        "mape_naive": 3.719,
+        "mape_hgb": 3.567
+      },
+      {
+        "fold": 2,
+        "baris_uji": 808,
+        "mape_naive": 3.627,
+        "mape_hgb": 3.677
+      },
+      {
+        "fold": 3,
+        "baris_uji": 869,
+        "mape_naive": 5.725,
+        "mape_hgb": 5.751
+      },
+      {
+        "fold": 4,
+        "baris_uji": 989,
+        "mape_naive": 5.625,
+        "mape_hgb": 5.507
+      }
+    ],
+    "mape_total": {
+      "naive": 4.878,
+      "hgb": 4.841
+    },
+    "fold_menang_hgb": 2,
+    "dipakai": "naive"
+  },
+  "evaluasi_prediksi_tersimpan": [
+    {
+      "bulan_dasar": "2026-06-01",
+      "baris": 272,
+      "prevalensi": 0.103,
+      "ap": 0.212,
+      "presisi10": 0.148
+    },
+    {
+      "bulan_dasar": "2026-09-01",
+      "baris": 332,
+      "prevalensi": 0.148,
+      "ap": 0.542,
+      "presisi10": 0.424
+    }
+  ],
+  "risiko_tertinggi": [
+    {
+      "admin1": "NUSA TENGGARA BARAT",
+      "nama_provinsi": "Nusa Tenggara Barat",
+      "commodity_key": 783,
+      "nama_komoditas": "Bawang merah sedang",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 25000.0,
+      "risiko_lonjakan": 0.9227
+    },
+    {
+      "admin1": "JAWA TENGAH",
+      "nama_provinsi": "Jawa Tengah",
+      "commodity_key": 749,
+      "nama_komoditas": "Cabai merah besar",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 37500.0,
+      "risiko_lonjakan": 0.9129
+    },
+    {
+      "admin1": "DKI JAKARTA",
+      "nama_provinsi": "DKI Jakarta",
+      "commodity_key": 749,
+      "nama_komoditas": "Cabai merah besar",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 40000.0,
+      "risiko_lonjakan": 0.8454
+    },
+    {
+      "admin1": "KALIMANTAN SELATAN",
+      "nama_provinsi": "Kalimantan Selatan",
+      "commodity_key": 749,
+      "nama_komoditas": "Cabai merah besar",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 56250.0,
+      "risiko_lonjakan": 0.8224
+    },
+    {
+      "admin1": "JAWA BARAT",
+      "nama_provinsi": "Jawa Barat",
+      "commodity_key": 749,
+      "nama_komoditas": "Cabai merah besar",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 30000.0,
+      "risiko_lonjakan": 0.82
+    },
+    {
+      "admin1": "JAWA TENGAH",
+      "nama_provinsi": "Jawa Tengah",
+      "commodity_key": 748,
+      "nama_komoditas": "Cabai merah keriting",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 60000.0,
+      "risiko_lonjakan": 0.7992
+    },
+    {
+      "admin1": "NUSA TENGGARA BARAT",
+      "nama_provinsi": "Nusa Tenggara Barat",
+      "commodity_key": 748,
+      "nama_komoditas": "Cabai merah keriting",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 45000.0,
+      "risiko_lonjakan": 0.7991
+    },
+    {
+      "admin1": "GORONTALO",
+      "nama_provinsi": "Gorontalo",
+      "commodity_key": 783,
+      "nama_komoditas": "Bawang merah sedang",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 39500.0,
+      "risiko_lonjakan": 0.7981
+    },
+    {
+      "admin1": "JAWA TIMUR",
+      "nama_provinsi": "Jawa Timur",
+      "commodity_key": 748,
+      "nama_komoditas": "Cabai merah keriting",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 47500.0,
+      "risiko_lonjakan": 0.7945
+    },
+    {
+      "admin1": "ACEH",
+      "nama_provinsi": "Aceh",
+      "commodity_key": 783,
+      "nama_komoditas": "Bawang merah sedang",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 29500.0,
+      "risiko_lonjakan": 0.7565
+    },
+    {
+      "admin1": "BALI",
+      "nama_provinsi": "Bali",
+      "commodity_key": 748,
+      "nama_komoditas": "Cabai merah keriting",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 42500.0,
+      "risiko_lonjakan": 0.7544
+    },
+    {
+      "admin1": "NUSA TENGGARA TIMUR",
+      "nama_provinsi": "Nusa Tenggara Timur",
+      "commodity_key": 748,
+      "nama_komoditas": "Cabai merah keriting",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 57500.0,
+      "risiko_lonjakan": 0.7431
+    },
+    {
+      "admin1": "BANTEN",
+      "nama_provinsi": "Banten",
+      "commodity_key": 749,
+      "nama_komoditas": "Cabai merah besar",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 50000.0,
+      "risiko_lonjakan": 0.7405
+    },
+    {
+      "admin1": "JAWA BARAT",
+      "nama_provinsi": "Jawa Barat",
+      "commodity_key": 748,
+      "nama_komoditas": "Cabai merah keriting",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 71250.0,
+      "risiko_lonjakan": 0.7365
+    },
+    {
+      "admin1": "DAERAH ISTIMEWA YOGYAKARTA",
+      "nama_provinsi": "DI Yogyakarta",
+      "commodity_key": 748,
+      "nama_komoditas": "Cabai merah keriting",
+      "bulan_dasar": "2026-11-01",
+      "bulan_target": "2026-12-01",
+      "harga_terakhir": 67000.0,
+      "risiko_lonjakan": 0.7322
+    }
+  ],
+  "grafik": [
+    "reports/figures/evaluasi_model.png",
+    "reports/figures/risiko_lonjakan.png"
+  ]
+}

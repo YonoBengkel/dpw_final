@@ -1,0 +1,13 @@
+date,admin1,admin2,market,market_id,latitude,longitude,category,commodity,commodity_id,unit,priceflag,pricetype,currency,price,usdprice,_skenario
+2026-11-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,cereals and tubers,Rice (medium quality),753,KG,actual,Retail,IDR,-14000,0.77,harga negatif
+2026-11-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,cereals and tubers,Rice (medium quality),753,KG,actual,Retail,IDR,0,0,harga nol
+2026-11-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,cereals and tubers,Rice (medium quality),753,KG,actual,Retail,IDR,empat belas ribu,0.77,harga bukan angka
+2026-11-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,cereals and tubers,Rice (medium quality),753,IKAT,actual,Retail,IDR,14000,0.77,satuan tidak dikenal
+2026-11-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,cereals and tubers,Rice (medium quality),753,KG,actual,Retail,USD,14000,0.77,mata uang salah
+2026-11-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,cereals and tubers,Rice (medium quality),753,KG,actual,Wholesale,IDR,14000,0.77,jenis harga salah
+2026-11-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,cereals and tubers,Rice (medium quality),753,KG,forecast,Retail,IDR,14000,0.77,priceflag tidak dikenal
+2026-13-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,cereals and tubers,Rice (medium quality),753,KG,actual,Retail,IDR,14000,0.77,tanggal tidak valid
+2031-01-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,cereals and tubers,Rice (medium quality),753,KG,actual,Retail,IDR,14000,0.77,tanggal masa depan
+2026-11-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,40.71,-74.01,cereals and tubers,Rice (medium quality),753,KG,actual,Retail,IDR,14000,0.77,koordinat di luar Indonesia
+2026-11-15,,,Pasar Banyuwangi,2895,,,cereals and tubers,Rice (medium quality),753,KG,actual,Retail,IDR,14000,0.77,pasar tanpa provinsi dan koordinat
+2026-11-15,JAWA TIMUR,BANYUWANGI,Pasar Banyuwangi,2895,-8.21,114.37,elektronik,Rice (medium quality),753,KG,actual,Retail,IDR,14000,0.77,kategori tidak dikenal

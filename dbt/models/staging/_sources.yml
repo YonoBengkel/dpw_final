@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: staging
+    description: Tabel hasil tahap load (Python) di DuckDB.
+    schema: staging
+    tables:
+      - name: wfp_prices
+        description: Harga eceran per pasar, komoditas, dan bulan (sudah lolos kontrak).
+        config:
+          loaded_at_field: "cast(date as timestamp)"
+          freshness:
+            warn_after: {count: 50, period: day}
+            error_after: {count: 80, period: day}
+      - name: wfp_markets
+        description: Registri pasar WFP (resource Indonesia - Markets).
+      - name: wfp_national_average
+        description: Rata-rata nasional 2007-2020, disimpan terpisah karena grainnya berbeda.

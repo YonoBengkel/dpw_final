@@ -1,0 +1,33 @@
+{
+  "sumber": "wfp_food_prices_idn_64d2b19ee2c7.csv",
+  "ulangan": 3,
+  "ukuran_mb": {
+    "csv_mb": 52.24,
+    "parquet_mb": 1.57
+  },
+  "rasio_kompresi": 33.3,
+  "konversi_csv_ke_parquet_s": 0.149,
+  "hasil": {
+    "pandas (CSV)": {
+      "median_s": 0.191,
+      "groups": 26994
+    },
+    "Polars eager (CSV)": {
+      "median_s": 0.096,
+      "groups": 26994
+    },
+    "Polars lazy (CSV)": {
+      "median_s": 0.048,
+      "groups": 26994
+    },
+    "Polars lazy (Parquet)": {
+      "median_s": 0.015,
+      "groups": 26994
+    },
+    "DuckDB (Parquet)": {
+      "median_s": 0.063,
+      "groups": 26994
+    }
+  },
+  "jumlah_grup_sama": true
+}

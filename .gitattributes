@@ -1,0 +1,6 @@
+# Simpan dan checkout semua file teks dengan LF, juga di Windows (core.autocrlf),
+# supaya file yang di-mount ke container Linux sama persis dengan isi repo.
+* text=auto eol=lf
+*.png binary
+*.parquet binary
+*.duckdb binary

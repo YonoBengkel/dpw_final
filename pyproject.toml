@@ -1,0 +1,15 @@
+[project]
+name = "pipeline-harga-pangan"
+version = "1.0.0"
+description = "Pipeline data end-to-end harga pangan Indonesia (WFP via HDX)"
+requires-python = ">=3.12"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning:airflow.*"]

@@ -1,0 +1,11 @@
+# Pustaka runtime pipeline. Versi disamakan dengan constraint resmi Airflow 3.4.0
+# (constraints-3.4.0) agar image Docker dan venv lokal memakai versi yang sama.
+polars==2.1.0
+duckdb==2.0.0
+pydantic==2.14.2
+pyarrow==25.0.1
+pandas==3.1.0
+numpy==2.5.4
+requests==2.34.2
+scikit-learn==1.9.1
+matplotlib==3.11.2

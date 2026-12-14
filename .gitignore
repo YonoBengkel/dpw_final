@@ -1,0 +1,21 @@
+# Secret dan lingkungan lokal
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Keluaran runtime (dibangun ulang oleh pipeline)
+logs/
+state/
+warehouse/
+data/landing/
+data/raw/
+data/validated/
+data/quarantine/
+data/clean/
+reports/monitoring/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml

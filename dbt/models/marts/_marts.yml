@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Dimensi waktu bulanan.
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+      - name: month_date
+        data_tests: [unique, not_null]
+
+  - name: dim_province
+    description: Dimensi provinsi (snowflake) dengan wilayah pulau.
+    columns:
+      - name: province_key
+        data_tests: [unique, not_null]
+      - name: admin1
+        data_tests: [unique, not_null]
+
+  - name: dim_market
+    description: Dimensi pasar.
+    columns:
+      - name: market_key
+        data_tests: [unique, not_null]
+      - name: province_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_province')
+                field: province_key
+
+  - name: dim_commodity
+    description: Dimensi komoditas.
+    columns:
+      - name: commodity_key
+        data_tests: [unique, not_null]
+      - name: seri_utama
+        data_tests: [not_null]
+
+  - name: fct_harga
+    description: Fakta harga, grain bulan x pasar x komoditas.
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: market_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_market')
+                field: market_key
+      - name: commodity_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_commodity')
+                field: commodity_key
+      - name: price_idr
+        data_tests: [not_null]
+      - name: priceflag
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['actual', 'aggregate']
+
+  - name: mart_harga_bulanan_provinsi
+    description: Harga median bulanan per provinsi untuk 10 komoditas seri utama.
+    columns:
+      - name: month_date
+        data_tests: [not_null]
+      - name: harga_median
+        data_tests: [not_null]
+
+  - name: mart_volatilitas
+    description: Volatilitas perubahan harga bulanan per komoditas dan provinsi.
