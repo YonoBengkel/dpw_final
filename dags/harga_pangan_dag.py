@@ -47,7 +47,7 @@ def _params() -> dict:
 
 @dag(
     dag_id="harga_pangan_pipeline",
-    description="ELT harga pangan WFP: HDX -> Parquet -> DuckDB -> dbt -> analitik",
+    description="ELT harga pangan WFP: HDX -> Parquet -> DuckDB -> dbt -> analitik (v1.1)",
     # Senin 06.00 WIB. Tanpa start_date dan run_immediately=0: saat DAG di-unpause tidak
     # ada run "susulan" untuk jadwal yang sudah lewat, jadi urutan run manual tetap terkendali.
     schedule=CronTriggerTimetable(
