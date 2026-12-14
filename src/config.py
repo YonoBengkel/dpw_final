@@ -62,3 +62,4 @@ MAIN_COMMODITIES = (
     "Rice (medium quality)",
     "Sugar (local)",
 )
+import sys
