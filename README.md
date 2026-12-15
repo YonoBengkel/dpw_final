@@ -64,7 +64,146 @@ Sampel kecil untuk CI ada di [data/sample](data/sample/README.md). Kamus data le
 8. **Health check**: kesegaran data, rasio karantina, dan failure rate dari metrik setiap tahap.
 
 Penjelasan komponen, lapisan aplikasi, dan keputusan desain ada di [ARCHITECTURE.md](ARCHITECTURE.md);
-skema tabel dan ERD ada di [SCHEMA.md](SCHEMA.md).
+ringkasan skema database ada di bagian berikut, rinciannya di [SCHEMA.md](SCHEMA.md).
+
+## Skema database
+
+Warehouse adalah satu file DuckDB, `warehouse/harga_pangan.duckdb` (tidak di-commit), dengan tiga skema
+yang mengikuti alur data.
+
+| Skema | Isi | Ditulis oleh |
+|---|---|---|
+| `staging` | Hasil load apa adanya: `wfp_prices` (harga per pasar), `wfp_national_average` (baris rata-rata nasional), `wfp_markets` (registri pasar) | task `load`, `src/modeling/load.py` |
+| `main` | Model dbt: view `stg_prices` dan `stg_markets`, seed `commodity_map` dan `province_region`, star schema `fct_harga` dengan empat dimensi, serta mart `mart_harga_bulanan_provinsi` dan `mart_volatilitas` | task `dbt_build`, folder `dbt/` |
+| `analytics` | Keluaran model: `risiko_lonjakan` dan `evaluasi_model` | task `analyze`, `src/analytics/model.py` |
+
+### Alur antartabel
+
+```mermaid
+flowchart LR
+    subgraph S1 [staging]
+        P[wfp_prices]
+        M[wfp_markets]
+        N[wfp_national_average]
+    end
+    subgraph S2 [main]
+        SP[stg_prices]
+        SM[stg_markets]
+        CM[(seed commodity_map)]
+        PR[(seed province_region)]
+        DD[dim_date]
+        DC[dim_commodity]
+        DP[dim_province]
+        DM[dim_market]
+        F[fct_harga]
+        MB[mart_harga_bulanan_provinsi]
+        MV[mart_volatilitas]
+    end
+    subgraph S3 [analytics]
+        R[risiko_lonjakan]
+        E[evaluasi_model]
+    end
+    P --> SP
+    M --> SM
+    SP --> F
+    SP --> DD
+    SP --> DC
+    CM --> DC
+    PR --> DP
+    DP --> DM
+    SM --> DM
+    F --> MB
+    DD --> MB
+    DC --> MB
+    DM --> MB
+    DP --> MB
+    MB --> MV
+    MB --> R
+    MB --> E
+```
+
+`wfp_national_average` disimpan terpisah dan tidak masuk star schema.
+
+### Star schema
+
+Satu fakta harga bulanan dengan empat dimensi; `dim_market` merujuk `dim_province` (cabang snowflake).
+
+```mermaid
+erDiagram
+    dim_date ||--o{ fct_harga : date_key
+    dim_market ||--o{ fct_harga : market_key
+    dim_commodity ||--o{ fct_harga : commodity_key
+    dim_province ||--o{ dim_market : province_key
+
+    fct_harga {
+        int date_key FK
+        int market_key FK
+        int commodity_key FK
+        double price_idr
+        double price_usd
+        varchar priceflag
+        boolean is_outlier
+        double outlier_ratio
+        varchar _batch_id
+        timestamp _loaded_at
+    }
+    dim_date {
+        int date_key PK
+        date month_date
+        bigint tahun
+        bigint bulan
+        bigint kuartal
+        varchar tahun_bulan
+    }
+    dim_market {
+        int market_key PK
+        varchar market_name
+        varchar kabupaten_kota
+        bigint province_key FK
+        double latitude
+        double longitude
+    }
+    dim_province {
+        bigint province_key PK
+        varchar admin1
+        varchar nama_provinsi
+        varchar wilayah
+    }
+    dim_commodity {
+        int commodity_key PK
+        varchar nama_wfp
+        varchar nama_komoditas
+        varchar kelompok
+        varchar kategori_wfp
+        varchar satuan
+        boolean seri_utama
+    }
+```
+
+### Tabel lain yang penting
+
+| Tabel | Grain | Kolom utama |
+|---|---|---|
+| `staging.wfp_prices` | Satu harga per `date`, `market_id`, `commodity_id`, `unit`, `pricetype` (primary key) | 16 kolom sumber, ditambah `month`, `is_outlier`, `outlier_ratio`, `_batch_id`, `_source_hash`, `_loaded_at` |
+| `main.mart_harga_bulanan_provinsi` | Bulan, provinsi, dan komoditas seri utama (outlier dikecualikan) | `harga_median`, `harga_rata2`, `jumlah_pasar`, `perubahan_mom_pct`, `perubahan_yoy_pct` |
+| `main.mart_volatilitas` | Komoditas dan provinsi, sejak 2020 | `volatilitas_mom_pct`, `kenaikan_bulanan_terbesar_pct`, `jumlah_lonjakan_20pct` |
+| `analytics.risiko_lonjakan` | Provinsi, komoditas, dan bulan dasar | `bulan_target`, `harga_terakhir`, `risiko_lonjakan`, `model` |
+| `analytics.evaluasi_model` | Periode (validasi atau uji) dan fold, untuk setiap bulan dasar | `prevalensi`, `ap_*` dan `presisi10_*` per kandidat model, `model_dipakai` |
+
+### Penjaga integritas
+
+- Tabel staging punya primary key pada kunci alami di atas dan diisi dengan `INSERT OR REPLACE`, jadi
+  run ulang tidak menggandakan baris.
+- `dbt build` menjalankan 30 test (25 generik dan 5 singular): kunci unik dan tidak kosong, relasi
+  antartabel, nilai `priceflag` yang diizinkan, grain fakta unik, rekonsiliasi staging dengan fakta,
+  harga positif, provinsi terpetakan, dan tidak ada bulan masa depan.
+- Tabel `analytics` ditulis ulang per bulan dasar (`DELETE` lalu `INSERT`), jadi skor bulan yang sama
+  tidak tercatat dua kali.
+- Definisi skema: `CREATE TABLE IF NOT EXISTS` di `src/modeling/load.py`, model di `dbt/models/`, dan
+  struktur DataFrame di `src/analytics/model.py`. Tidak ada alat migrasi terpisah.
+
+Rincian constraint, kebijakan akses, dan cara membangun ulang warehouse ada di [SCHEMA.md](SCHEMA.md);
+arti setiap kolom ada di [docs/data_dictionary.md](docs/data_dictionary.md).
 
 ## Teknologi
 

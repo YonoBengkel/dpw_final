@@ -47,9 +47,9 @@ erDiagram
     dim_date {
         int date_key PK
         date month_date
-        int tahun
-        int bulan
-        int kuartal
+        bigint tahun
+        bigint bulan
+        bigint kuartal
         varchar tahun_bulan
     }
     dim_market {
